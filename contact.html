@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link href="style.css" rel="stylesheet" ></link>
+</head>
+<body>
+    
+    <div class="footer" style="background-color: black;padding-bottom: 40px;padding-top: 20px;">
+      <div style="color: white">
+        <h2 class="myH2">Contact</h2>
+        
+        <div class="contact-sec">
+          <div>
+            <img id="contact-img" src="images/contact.jpg">
+          </div>
+
+          <div >
+          <form onsubmit="sendEmail(); reset(); return false">
+            <div class="contact-form">
+            <h1 class="myP" style="font-weight:bold ;font-size: 30px;">Get in Touch</h1>
+            
+              <input type="text" id="name" placeholder="Name" onkeyup="validateName()" required>
+              <span id="name-er"></span>
+            
+              <input type="email" id="email" placeholder="Email" onkeyup="validateEmail()" required>
+              <span id="email-er"></span>
+            
+              <input type="text" id="phone" placeholder="Phone Number" onkeyup="validatePhone()" required>
+              <span id="phone-er"></span>
+            
+              <textarea id="subject" rows="1" placeholder="Subject" onkeyup="validateSubject()" required></textarea>
+              <span id="subject-er"></span>
+            
+              <textarea id="message" rows="4" placeholder="Message"></textarea>
+            
+            
+            <button id="contact-btn" type="submit" onclick="return validateForm()">Submit</button>
+            <span id="submit-er"></span>
+            </div>
+          </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://smtpjs.com/v3/smtp.js"></script>
+    <script>
+      function sendEmail(){
+        Email.send({
+          Host : "s1.maildns.net",
+          Username : "srajandongre2905@gmail.com",
+          Password : "password",
+          To : 'srajandongre2905@gmail.com',
+          From : document.getElementById("email").value,
+          Subject : "This is the subject",
+          Body : "Name: " + document.getElementById("name").value
+                + "<br> Email: " + document.getElementById("email").value
+                + "<br> Phone no.: " + document.getElementById("phone").value
+                + "<br><br> Subject: " + document.getElementById("subject").value
+                + "<br> Message: " + document.getElementById("message").value
+        }).then(
+          message => alert("Message sent Successfully")
+        );
+      }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
