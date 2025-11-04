@@ -22,7 +22,7 @@ Hosting	GitHub Pages / Vercel / Netlify
 
 📦 Installation
 # Clone repository
-git clone https://github.com/SrajanDongre/portfolio.git
+git clone https://github.com/SrajanDongre/Portfolio1.git
 
 # Go inside folder
 cd portfolio
